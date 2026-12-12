@@ -1,0 +1,135 @@
+/* Taaltje · Speelkwartier — same language as the site: IKB fields, paper, ink, a drop of oranje. */
+.mut{color:var(--mut)}.sm{font-size:13px}.center{text-align:center}.hide{display:none!important}
+.g{color:#16784a}.r{color:#c2361f}.o{color:#d4690a}
+@media (prefers-color-scheme:dark){.g{color:#5fd38d}.r{color:#ff7b6b}.o{color:#ffa14d}}
+#app{padding-top:22px}
+
+/* ---------- hub ---------- */
+.hero{position:relative;overflow:hidden;display:flex;gap:18px;align-items:center;background:var(--ikb);color:#fff;padding:20px;margin:0 -22px}
+.hero::after{content:"";position:absolute;inset:0;opacity:.24;mix-blend-mode:multiply;background-image:var(--grain);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+@media (min-width:700px){.hero{margin:0}}
+.ring{position:relative;width:104px;height:104px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rbg{fill:none;stroke:rgba(255,255,255,.2);stroke-width:5}.rfg{fill:none;stroke:var(--oranje);stroke-width:5;transition:stroke-dashoffset .8s}
+.rin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.rin b{font:400 40px/1 var(--serif)}.rin span{font:600 9px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.hinfo{flex:1;min-width:0}
+.lv{font:400 30px/1.05 var(--serif)}.lv b{font-weight:400}
+.hinfo .mut{color:rgba(255,255,255,.72)}
+.bar{height:3px;background:rgba(255,255,255,.22);overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--oranje)}
+.streak{font:italic 17px/1.35 var(--text);margin-top:8px}
+.mix{display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:var(--oranje);color:#14161c;padding:16px 18px;text-decoration:none;margin:0 -22px 26px}
+.mix b{font:400 30px/1 var(--serif)}.mix span{font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-align:right}
+@media (min-width:700px){.mix{margin:0 0 26px}}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--fg);counter-reset:g}
+.gc{position:relative;padding:14px 12px 16px 0;text-decoration:none;color:var(--fg);display:flex;flex-direction:column;gap:3px;border-bottom:1px solid var(--line);min-height:150px;counter-increment:g}
+.gc:nth-child(even){border-left:1px solid var(--line);padding-left:14px;padding-right:0}
+.gc::before{content:counter(g,decimal-leading-zero);font:600 11px/1 var(--sans);letter-spacing:.14em;color:var(--acc);margin-bottom:8px}
+.gc .ge{position:absolute;right:6px;top:10px;font-size:18px;opacity:.5;filter:grayscale(1)}
+.gc b{font:400 27px/1.02 var(--serif)}
+.gc span{font-size:14px;color:var(--mut);line-height:1.35}
+.gc em{font:600 10px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-style:normal;margin-top:auto;padding-top:8px}
+.gc:active b,.gc:hover b{color:var(--acc)}
+.ge.big{font-size:56px}
+.foot{display:flex;flex-direction:column;gap:10px;align-items:flex-start;margin-top:24px}
+
+/* ---------- game chrome ---------- */
+.gtop{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--fg)}
+.gtop b{flex:1;font:400 30px/1 var(--serif)}
+a.back{text-decoration:none;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.xppill{font:600 12px/1 var(--sans);letter-spacing:.08em;color:var(--oranje);opacity:0}.xppill.pop{animation:pop 1.2s}
+@keyframes pop{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.btn.big{font-size:13px;padding:13px 18px}.btn.sm{font-size:10px;padding:6px 8px}
+.btn.ok{border-color:#16784a;color:#16784a}.btn.no{border-color:#c2361f;color:#c2361f}
+.row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.next{display:flex;margin:16px auto}
+.tip{font:italic 17px/1.45 var(--text);color:var(--mut);margin-top:8px}.tip b{font-style:normal;color:var(--fg)}
+.warn{font-size:13px;color:var(--mut);border-left:3px solid var(--oranje);padding:6px 10px;margin-top:18px}
+.fb{min-height:30px;text-align:center;margin:12px 0;font-size:17px}
+.card{background:var(--paper);border:1px solid var(--line);padding:18px;margin:10px 0}
+
+/* ---------- 🎯 de of het ---------- */
+.clock{font:400 30px/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--acc)}
+.tbar{height:3px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:var(--ikb);transition:width 1s linear}
+.rush{text-align:center}
+.word{font:400 clamp(52px,15vw,76px)/1 var(--serif);margin:46px 0 6px;word-break:break-word;letter-spacing:-.01em}
+.two{display:flex;margin:34px -22px 8px}
+@media (min-width:700px){.two{margin:34px 0 8px}}
+.choice{flex:1;font:italic 400 54px/1 var(--serif);padding:30px 0 34px;border:0;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;text-transform:lowercase;position:relative;overflow:hidden}
+.choice::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:multiply;background-image:var(--grain);pointer-events:none}
+.choice[data-a=de]{background:var(--ikb)}.choice[data-a=het]{background:var(--oranje);color:#14161c}
+.choice:active{filter:brightness(1.1)}
+.choice.ok{box-shadow:inset 0 0 0 6px #5fd38d}.choice.no{animation:shake .35s;box-shadow:inset 0 0 0 6px #14161c}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.shake{animation:shake .35s}
+
+/* ---------- end screen ---------- */
+.end{text-align:center;background:transparent;border:0;padding-top:10px}
+.endscore{font:400 120px/.9 var(--serif);color:var(--ikb);letter-spacing:-.03em}
+@media (prefers-color-scheme:dark){.endscore{color:var(--acc)}}
+.endscore span{font-size:44px;color:var(--mut)}
+.endmsg{font:italic 21px/1.4 var(--text);margin:10px 0 4px}
+.rec{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--oranje);margin:12px 0}
+.miss{text-align:left;margin-top:22px;font-size:16px;border-top:1px solid var(--fg)}
+.miss>b{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);padding:12px 0 6px}
+.miss div{padding:7px 0;border-bottom:1px solid var(--line);font:400 18px/1.4 var(--text)}.miss div b{color:var(--acc);font-weight:400;font-style:italic}
+
+/* ---------- 🃏 flashcards ---------- */
+.flip{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--ikb);min-height:230px;margin:12px 0;padding:24px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;gap:14px}
+.flip .face{font:400 46px/1.05 var(--serif);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.flip .back{display:none;font:italic 24px/1.3 var(--text);color:var(--en);align-items:center;gap:8px}
+.flip.open .back{display:flex}
+.spk{border:1.5px solid var(--line);background:transparent;width:38px;height:38px;font-size:16px;cursor:pointer;border-radius:50%}
+.tf{display:flex;gap:8px;margin:8px 0 10px;align-items:flex-end}
+.tf input,.tf textarea{flex:1;min-width:0;font:400 21px/1.4 var(--text);padding:10px 2px;border:0;border-bottom:2px solid var(--fg);border-radius:0;background:transparent;color:var(--fg)}
+.tf input:focus,.tf textarea:focus{outline:none;border-color:var(--ikb)}
+.tf input::placeholder,.tf textarea::placeholder{color:var(--mut);font-style:italic}
+.tf.col{flex-direction:column;align-items:stretch}.tf textarea{resize:none}
+.tf.col .btn{align-self:flex-start}
+
+/* ---------- 👂 listen / options ---------- */
+.play{width:96px;height:96px;border-radius:50%;border:0;background:var(--ikb);color:#fff;font-size:30px;cursor:pointer;margin:6px 0 12px}
+.nl{font:500 21px/1.45 var(--text);margin-top:12px}
+.opts{display:flex;flex-direction:column;border-top:1px solid var(--fg)}
+.opts.row{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:10px;border:0}
+.opt{background:transparent;border:0;border-bottom:1px solid var(--line);padding:14px 4px;font:400 18px/1.35 var(--sans);text-align:left;color:var(--fg);cursor:pointer}
+.opts.row .opt{font:400 30px/1 var(--serif);padding:14px 20px;border:1.5px solid var(--fg)}
+.opt.ok{background:rgba(22,120,74,.12);border-color:#16784a}.opt.no{background:rgba(194,54,31,.1);border-color:#c2361f}
+
+/* ---------- 🧩 builder ---------- */
+.en.big{font:italic 21px/1.45 var(--text);color:var(--en)}
+.line{min-height:64px;border-bottom:2px solid var(--fg);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.line.right{border-color:#16784a}.line.over{border-color:var(--ikb)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:20px 0}
+.tile{background:var(--paper);border:1.5px solid var(--fg);border-radius:0;padding:8px 12px 9px;font:400 19px/1 var(--text);color:var(--fg);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tile.in{background:var(--ikb);border-color:var(--ikb);color:#fff}
+.tile.dragging{opacity:.25}
+.ghost{position:fixed;left:0;top:0;z-index:30;pointer-events:none;box-shadow:0 12px 26px rgba(0,20,80,.3);margin:0}
+.caret{display:block;width:3px;height:38px;margin:0 -4.5px;background:var(--oranje)}
+#chk{display:flex;margin:0 auto}
+
+/* ---------- ⚡ verbs ---------- */
+.sent{font:400 24px/1.4 var(--text)}
+.gap{color:var(--acc);border-bottom:2px solid var(--acc);padding:0 6px}
+.vtrans{color:var(--en);font:italic 18px/1.45 var(--text);margin-bottom:6px}
+.gtop .btn.sm+.btn.sm{margin-left:-4px}
+
+/* ---------- ✍️ write ---------- */
+.verdict{font:400 32px/1.1 var(--serif)}.verdict b{color:var(--acc);font-weight:400}
+
+/* ---------- toast + confetti ---------- */
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-90px);background:var(--ikb);color:#fff;padding:12px 18px;font:400 18px/1.35 var(--text);z-index:20;transition:transform .35s;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,20,80,.3)}
+.toast.show{transform:translate(-50%,0)}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:19}
+
+/* ---------- 🔢 getallen ---------- */
+.bignum{font:400 clamp(64px,20vw,104px)/1 var(--serif);color:var(--ikb);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+@media (prefers-color-scheme:dark){.bignum{color:var(--acc)}}
+.nmodes .opt{display:flex;flex-direction:column;gap:2px;padding:16px 4px}.nmodes .opt b{font:400 26px/1.1 var(--serif)}.nmodes .opt span{color:var(--mut);font-size:14px}
+.nmodes .opt:hover b{color:var(--acc)}
+.opt.big{font:400 21px/1.35 var(--text);text-align:center}
+.clockwrap{display:flex;flex-direction:column;align-items:center;margin:4px 0 18px}
+.clock-face{width:200px;height:200px}.cf{fill:var(--paper);stroke:var(--ikb);stroke-width:3}
+.tk{stroke:var(--mut);stroke-width:1.2}.tk.big{stroke:var(--fg);stroke-width:2.4}
+.hh{stroke:var(--fg);stroke-width:4.5;stroke-linecap:square}.mh{stroke:var(--oranje);stroke-width:2.6;stroke-linecap:square}.hub{fill:var(--ikb)}
+.digi{font:600 12px/1 var(--sans);letter-spacing:.16em;color:var(--mut);margin-top:8px}
